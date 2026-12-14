@@ -61,29 +61,6 @@ body {
 [data-theme="dark"] .theme-icon-moon { display: none; }
 [data-theme="light"] .theme-icon-sun { display: none; }
 
-/* ---------- Wave background ----------
-   A fixed full-site layer behind all content. Pointer events pass straight through,
-   so clicks, links and scrolling are never blocked. */
-.wave-canvas,
-.wave-fallback {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  display: block;
-}
-
-.wave-fallback {
-  background: var(--bg);
-}
-
-.wave-fallback[hidden],
-.wave-canvas[hidden] {
-  display: none;
-}
-
 /* Pointer ripple rings drawn above the page. Never intercepts input. */
 .ripple-canvas {
   position: fixed;
