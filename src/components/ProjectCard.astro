@@ -1,0 +1,53 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import ImagePlaceholder from './ImagePlaceholder.astro';
+import WaveText from './WaveText.astro';
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<a
+  href={`/work/${project.slug}/`}
+  data-reveal
+  class:list={['group block wave-trigger', project.span]}
+  aria-label={`View case study: ${project.title}`}
+>
+  <div class="media-hover">
+    <div class="mh-image">
+      <ImagePlaceholder label={`${project.title} hero`} class={project.ratio + ' w-full'} />
+    </div>
+    <span class="mh-wash" aria-hidden="true"></span>
+    <span class="mh-frame" aria-hidden="true"></span>
+  </div>
+
+  <div class="mt-5 flex items-start justify-between gap-6">
+    <div>
+      <h3 class="font-display text-3xl leading-tight font-semibold tracking-tight md:text-4xl"><span class="title-line">{project.title}</span></h3>
+      <p class="mt-1 text-sm text-muted">{project.category}</p>
+    </div>
+    <span class="shrink-0 rounded-full border border-line px-3 py-1 text-xs text-muted">{project.status}</span>
+  </div>
+
+  <p class="mt-4 max-w-prose text-muted">{project.summary}</p>
+
+  <dl class="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-sm">
+    <div class="flex gap-2">
+      <dt class="text-muted">Year</dt>
+      <dd>{project.year}</dd>
+    </div>
+    <div class="flex gap-2">
+      <dt class="text-muted">My role</dt>
+      <dd>{project.role}</dd>
+    </div>
+  </dl>
+
+  <span class="wave-link mt-6 inline-flex items-center gap-2 text-sm font-medium">
+    <WaveText text="View case study" />
+    <ArrowUpRight class="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none" aria-hidden="true" />
+  </span>
+</a>
