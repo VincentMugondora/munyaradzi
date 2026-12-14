@@ -1,0 +1,14 @@
+{
+	"pid": 33312,
+	"port": 4330,
+	"url": "http://localhost:4330",
+	"urls": {
+		"local": [
+			"http://localhost:4330/"
+		],
+		"network": [],
+		"networkInterfaceNames": []
+	},
+	"background": false,
+	"startedAt": "2026-12-10T13:21:31.177Z"
+}
