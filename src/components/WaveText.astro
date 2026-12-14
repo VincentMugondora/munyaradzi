@@ -1,0 +1,26 @@
+---
+// Splits a label into per-character spans for the hover wave. Screen readers get the whole
+// label once, through .sr-only. The animated characters are hidden from them, so words are
+// announced normally. Add the `wave-trigger` class to the parent link or button.
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+
+let index = 0;
+const words = text.split(' ').map((word) => Array.from(word, (char) => ({ char, i: index++ })));
+---
+
+<span class="wave-text"><span class="sr-only">{text}</span>{
+  words.map((chars, w) => (
+    <>
+      {w > 0 && ' '}
+      <span class="wave-word" aria-hidden="true">
+        {chars.map(({ char, i }) => (
+          <span class="wave-char" style={`--i: ${i}`} aria-hidden="true">{char}</span>
+        ))}
+      </span>
+    </>
+  ))
+}</span>
