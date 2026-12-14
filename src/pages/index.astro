@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import WaveText from '../components/WaveText.astro';
+import { ArrowDown, ArrowUpRight } from '@lucide/astro';
+import { projects } from '../data/projects';
+import { capabilities } from '../data/capabilities';
+import { experience } from '../data/experience';
+import { site } from '../data/site';
+
+const featured = projects.filter((p) => p.featured);
+const projectTitle = (slug: string) => projects.find((p) => p.slug === slug)?.title ?? slug;
+---
+
+<BaseLayout
+  title={site.displayName}
+  description="Munyaradzi Mamu is a Product Designer, UI/UX and Graphic Designer based in Zimbabwe, creating thoughtful digital experiences and open to remote and international opportunities."
+>
+  <!-- Hero -->
+  <section class="mx-auto flex min-h-[calc(100dvh-4rem)] max-w-[1280px] flex-col px-5 pt-14 pb-10 md:px-10 md:pt-20">
+    <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+      <span>Based in Zimbabwe</span>
+      <span>Open to remote and international collaboration</span>
+      <span>Product Design · UI/UX · Visual Design</span>
+    </div>
+
+    <h1 class="mt-12 font-display text-[clamp(3.25rem,10vw,9.5rem)] leading-[0.9] font-semibold tracking-[-0.035em] md:mt-16">
+      <span class="reveal-line" style="--line-delay: 0ms"><span>Designing digital experiences</span></span>
+      <span class="reveal-line" style="--line-delay: 140ms"><span class="relative inline-block">that make a difference.<span aria-hidden="true" class="underline-draw absolute inset-x-0 -bottom-[0.04em] h-[0.08em] bg-accent"></span></span></span>
+    </h1>
+
+    <div class="mt-14 grid gap-10 md:grid-cols-12 md:items-end">
+      <p class="max-w-xl text-lg leading-relaxed text-ink/85 md:col-span-6 md:text-xl">
+        I'm Munyaradzi Mamu, a Product Designer passionate about creating thoughtful digital experiences, solving real world problems and making technology more accessible through design.
+      </p>
+      <div class="flex flex-wrap gap-3 md:col-span-6 md:justify-end">
+        <a href="#work" class="wave-trigger inline-flex h-12 items-center gap-2 rounded-full bg-ink px-7 text-sm font-medium text-bg">
+          <WaveText text="Explore My Work" />
+          <ArrowDown class="size-4" aria-hidden="true" />
+        </a>
+        <a href="#contact" class="wave-trigger inline-flex h-12 items-center gap-2 rounded-full border border-ink px-7 text-sm font-medium">
+          <WaveText text="Let's Connect" />
+          <ArrowUpRight class="size-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+
+    <a href="#work" class="mt-auto inline-flex items-center gap-3 pt-16 text-xs tracking-[0.18em] text-muted uppercase" aria-label="Scroll to selected work">
+      <span class="relative flex h-8 w-5 justify-center rounded-full border border-muted">
+        <span class="mt-1.5 size-1 rounded-full bg-accent motion-safe:animate-bounce"></span>
+      </span>
+      Scroll
+    </a>
+  </section>
+
+  <!-- Selected work: bento grid -->
+  <section id="work" class="mx-auto max-w-[1280px] scroll-mt-20 px-5 py-28 md:px-10">
+    <div data-reveal class="mb-16 flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="mb-4 text-sm font-medium text-accent">Selected work</p>
+        <h2 class="font-display text-5xl leading-none font-semibold tracking-[-0.03em] md:text-7xl">Product work, from problem to product.</h2>
+      </div>
+      <a href="/work/" class="wave-trigger wave-link inline-flex items-center gap-2 text-sm font-medium">
+        <WaveText text="All work" />
+        <ArrowUpRight class="size-4" aria-hidden="true" />
+      </a>
+    </div>
+
+    <div class="grid gap-x-8 gap-y-20 md:grid-cols-12">
+      {featured.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <!-- About preview -->
+  <section class="border-y border-line">
+    <div class="mx-auto grid max-w-[1280px] gap-10 px-5 py-28 md:grid-cols-12 md:px-10">
+      <p data-reveal class="text-sm font-medium text-accent md:col-span-3">About</p>
+      <div data-reveal class="md:col-span-9">
+        <p class="font-display text-[clamp(1.875rem,4vw,3.5rem)] leading-[1.12] font-medium tracking-[-0.02em]">
+          “I believe good design starts with understanding people. My approach combines curiosity, research and visual thinking to transform everyday challenges into useful digital experiences.”
+        </p>
+        <a href="/about/" class="wave-trigger wave-link mt-10 inline-flex items-center gap-2 text-sm font-medium">
+          <WaveText text="Read the full About page" />
+          <ArrowUpRight class="size-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities, each tied to real work -->
+  <section class="mx-auto max-w-[1280px] px-5 py-28 md:px-10">
+    <div data-reveal class="mb-16 max-w-2xl">
+      <p class="mb-4 text-sm font-medium text-accent">Capabilities</p>
+      <h2 class="font-display text-4xl leading-tight font-semibold tracking-[-0.02em] md:text-6xl">Each capability is shown in the work.</h2>
+    </div>
+    <ul class="grid gap-px overflow-hidden border border-line bg-line md:grid-cols-3">
+      {
+        capabilities.map((cap, i) => (
+          <li data-reveal style={`--reveal-delay: ${i * 90}ms`} class="flex flex-col justify-between gap-8 bg-bg p-7 md:min-h-56">
+            <div>
+              <p class="mb-6 font-display text-sm text-muted tabular-nums">{String(i + 1).padStart(2, '0')}</p>
+              <h3 class="font-display text-2xl leading-snug font-semibold">{cap.name}</h3>
+            </div>
+            <p class="text-sm text-muted">
+              Shown in:{' '}
+              {cap.refs.map((ref, idx) => (
+                <>
+                  {idx > 0 && ', '}
+                  {ref === 'explorations' ? (
+                    <a href="/explorations/" class="wave-trigger wave-link text-ink underline underline-offset-4">
+                      <WaveText text="Explorations" />
+                    </a>
+                  ) : (
+                    <a href={`/work/${ref}/`} class="wave-trigger wave-link text-ink underline underline-offset-4">
+                      <WaveText text={projectTitle(ref)} />
+                    </a>
+                  )}
+                </>
+              ))}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Experience and recognition: placeholders until verified details are added -->
+  <section class="mx-auto max-w-[1280px] px-5 py-28 md:px-10">
+    <div class="grid gap-12 md:grid-cols-12">
+      <div data-reveal class="md:col-span-4">
+        <p class="mb-4 text-sm font-medium text-accent">Experience</p>
+        <h2 class="font-display text-4xl leading-tight font-semibold tracking-[-0.02em] md:text-5xl">Teaching, community and practice.</h2>
+        <p class="mt-6 max-w-sm text-sm text-muted">Bracketed fields are placeholders. Replace them with verified roles, dates and organisations.</p>
+      </div>
+      <ol class="md:col-span-8">
+        {
+          experience.map((item, i) => (
+            <li data-reveal="wipe" style={`--reveal-delay: ${i * 120}ms`} class="grid gap-3 border-t border-line py-7 md:grid-cols-[9rem_1fr]">
+              <div class="text-sm">
+                <p class="font-medium">{item.kind}</p>
+                <p class="text-muted">{item.period}</p>
+              </div>
+              <div>
+                <h3 class="font-display text-2xl font-semibold">{item.title}</h3>
+                <p class="mt-1 text-sm text-muted">{item.org}</p>
+                <p class="mt-3 max-w-prose text-ink/85">{item.detail}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <ContactBlock />
+</BaseLayout>
