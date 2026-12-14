@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects, inProgress } from '../../data/projects';
+---
+
+<BaseLayout title="Work" description="Selected product design case studies by Munyaradzi Mamu, including Complyzim, Laundr, Kwanisa and Uncommon.org.">
+  <section class="mx-auto max-w-[1280px] px-5 pt-16 pb-16 md:px-10 md:pt-24">
+    <p data-reveal class="mb-6 text-sm font-medium text-accent">Work</p>
+    <h1 data-reveal class="font-display text-[clamp(3.5rem,11vw,10rem)] leading-[0.9] font-semibold tracking-[-0.04em]">
+      Selected work
+    </h1>
+    <p data-reveal class="mt-8 max-w-2xl text-xl leading-relaxed text-ink/85">
+      Each case study explains the problem, the thinking, the decisions and the status of the work. Concepts are labelled as concepts.
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-[1280px] px-5 pb-28 md:px-10">
+    <div class="grid gap-x-8 gap-y-20 md:grid-cols-12">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <section class="border-t border-line">
+    <div class="mx-auto max-w-[1280px] px-5 py-24 md:px-10">
+      <h2 data-reveal class="mb-12 font-display text-4xl font-semibold tracking-[-0.02em] md:text-5xl">More in progress</h2>
+      <ul class="divide-y divide-line border-y border-line">
+        {
+          inProgress.map((item) => (
+            <li data-reveal class="grid gap-2 py-7 md:grid-cols-12 md:items-center">
+              <p class="font-display text-3xl font-semibold md:col-span-5">{item.title}</p>
+              <p class="text-muted md:col-span-4">{item.category}</p>
+              <p class="text-sm text-muted md:col-span-3 md:text-right">{item.status}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
