@@ -1,7 +1,6 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import WaveBackground from '../components/WaveBackground.astro';
 import WaveCanvas from '../components/WaveCanvas.astro';
 import '../styles/global.css';
 import { site } from '../data/site';
@@ -70,7 +69,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
     >
       Skip to content
     </a>
-    <WaveBackground />
     <WaveCanvas />
     <Header />
     <main id="main">
