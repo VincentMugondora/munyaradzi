@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ArrowLeft } from '@lucide/astro';
+import WaveText from '../components/WaveText.astro';
+---
+
+<BaseLayout title="Page not found">
+  <section class="mx-auto flex min-h-[70dvh] max-w-[1280px] flex-col justify-center px-5 py-24 md:px-10">
+    <p class="text-sm font-medium text-accent">404</p>
+    <h1 class="mt-4 font-display text-[clamp(3.5rem,11vw,10rem)] leading-[0.9] font-semibold tracking-[-0.04em]">
+      This page has moved or never existed.
+    </h1>
+    <a href="/" class="wave-trigger mt-12 inline-flex w-fit items-center gap-2 rounded-full border border-ink px-6 py-3 text-sm font-medium">
+      <ArrowLeft class="size-4" aria-hidden="true" /> <WaveText text="Back to home" />
+    </a>
+  </section>
+</BaseLayout>
