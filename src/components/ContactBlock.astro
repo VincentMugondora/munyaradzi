@@ -1,0 +1,157 @@
+---
+import { Mail, ArrowUpRight } from '@lucide/astro';
+import WaveText from './WaveText.astro';
+import { site } from '../data/site';
+
+interface Props {
+  id?: string;
+  heading?: boolean;
+}
+
+const { id = 'contact', heading = true } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+const projectTypes = [
+  'Product design',
+  'UI/UX design',
+  'Graphic or visual design',
+  'Remote or international role',
+  'Collaboration or teaching',
+  'Something else',
+];
+---
+
+<section id={id} class="mx-auto max-w-[1280px] scroll-mt-24 px-5 pt-28 pb-10 md:px-10">
+  <div class="grid gap-14 md:grid-cols-12">
+    <div data-reveal class="md:col-span-6">
+      {
+        heading && (
+          <p class="mb-6 text-sm font-medium text-accent">Contact</p>
+        )
+      }
+      <h2 class="font-display text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.95] font-semibold tracking-[-0.03em]">
+        Have a problem worth solving? Let's create something meaningful.
+      </h2>
+      <ul class="mt-12 space-y-5 text-lg">
+        <li>
+          <span class="block text-sm text-muted">Email</span>
+          <a href={`mailto:${site.email}`} class="wave-trigger wave-link inline-flex items-center gap-2">
+            <Mail class="size-4" aria-hidden="true" />
+            <WaveText text={site.email} />
+          </a>
+        </li>
+        <li>
+          <span class="block text-sm text-muted">LinkedIn</span>
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="wave-trigger wave-link inline-flex items-center gap-2">
+            <ArrowUpRight class="size-4" aria-hidden="true" />
+            <WaveText text="View profile" />
+          </a>
+        </li>
+        <li>
+          <span class="block text-sm text-muted">Location</span>
+          <span>{site.location}, open to remote work</span>
+        </li>
+      </ul>
+    </div>
+
+    <div data-reveal class="md:col-span-5 md:col-start-8">
+      {
+        !endpoint && (
+          <p role="status" class="mb-8 rounded-md border border-dashed border-line bg-placeholder p-4 text-sm text-muted">
+            The form is not connected yet. Set <code class="font-mono">PUBLIC_FORM_ENDPOINT</code> in a
+            <code class="font-mono">.env</code> file, or email me directly at{' '}
+            <a href={`mailto:${site.email}`} class="text-ink underline">{site.email}</a>.
+          </p>
+        )
+      }
+      <form id="contact-form" class="space-y-6" data-endpoint={endpoint} novalidate>
+        <div>
+          <label for="name" class="mb-2 block text-sm font-medium">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required
+            class="h-12 w-full border-b border-line bg-transparent px-0 text-lg outline-none transition-colors focus:border-accent" />
+        </div>
+        <div>
+          <label for="email" class="mb-2 block text-sm font-medium">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required
+            class="h-12 w-full border-b border-line bg-transparent px-0 text-lg outline-none transition-colors focus:border-accent" />
+        </div>
+        <div>
+          <label for="topic" class="mb-2 block text-sm font-medium">What is this about?</label>
+          <select id="topic" name="topic"
+            class="h-12 w-full border-b border-line bg-bg text-lg outline-none transition-colors focus:border-accent">
+            {projectTypes.map((type) => <option value={type}>{type}</option>)}
+          </select>
+        </div>
+        <div>
+          <label for="message" class="mb-2 block text-sm font-medium">Message</label>
+          <textarea id="message" name="message" rows="5" required
+            class="w-full resize-y border-b border-line bg-transparent py-2 text-lg outline-none transition-colors focus:border-accent"></textarea>
+        </div>
+        <!-- Honeypot: hidden from people, filled in by spam bots -->
+        <div class="hidden" aria-hidden="true">
+          <label for="website">Leave this field empty</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="flex flex-wrap items-center gap-6">
+          <button type="submit" id="contact-submit"
+            class="wave-trigger inline-flex h-12 items-center rounded-full bg-ink px-7 text-sm font-medium text-bg transition-opacity disabled:opacity-50">
+            <WaveText text="Send message" />
+          </button>
+          <p id="contact-status" role="status" aria-live="polite" class="text-sm text-muted"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('contact-status') as HTMLElement | null;
+  const submit = document.getElementById('contact-submit') as HTMLButtonElement | null;
+
+  if (form && status && submit) {
+    const endpoint = form.dataset.endpoint ?? '';
+    const setStatus = (message: string, tone: 'ok' | 'error' | 'idle') => {
+      status.textContent = message;
+      status.className = `text-sm ${tone === 'ok' ? 'text-accent' : tone === 'error' ? 'text-red-600 dark:text-red-400' : 'text-muted'}`;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+
+      // Honeypot tripped: pretend success so bots get no signal.
+      if (data.get('website')) {
+        form.reset();
+        return;
+      }
+
+      if (!form.reportValidity()) {
+        setStatus('Please check the highlighted fields.', 'error');
+        return;
+      }
+
+      if (!endpoint) {
+        setStatus('The form is not connected yet. Please email me directly.', 'error');
+        return;
+      }
+
+      submit.disabled = true;
+      setStatus('Sending...', 'idle');
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: data,
+        });
+        if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+        form.reset();
+        setStatus('Thanks, your message has been sent. I will reply soon.', 'ok');
+      } catch {
+        setStatus('Something went wrong and the message was not sent. Please try again or email me directly.', 'error');
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  }
+</script>
