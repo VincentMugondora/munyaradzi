@@ -1,0 +1,49 @@
+---
+import { Sun, Moon } from '@lucide/astro';
+---
+
+<button
+  type="button"
+  id="theme-toggle"
+  aria-label="Switch to dark theme"
+  class="inline-flex size-10 items-center justify-center rounded-full border border-line transition-colors hover:border-ink"
+>
+  <Moon class="theme-icon-moon size-4" aria-hidden="true" />
+  <Sun class="theme-icon-sun size-4" aria-hidden="true" />
+</button>
+
+<script>
+  const button = document.getElementById('theme-toggle') as HTMLButtonElement;
+  const root = document.documentElement;
+
+  const sync = () => {
+    const isDark = root.dataset.theme === 'dark';
+    button.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+  };
+
+  sync();
+
+  const apply = (next: string) => {
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      /* storage unavailable: theme still applies for this visit */
+    }
+    sync();
+  };
+
+  button.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Crossfade the page between themes when the browser supports it
+    if (!document.startViewTransition || reduced) {
+      apply(next);
+      return;
+    }
+    root.classList.add('theme-changing');
+    const transition = document.startViewTransition(() => apply(next));
+    transition.finished.finally(() => root.classList.remove('theme-changing'));
+  });
+</script>
